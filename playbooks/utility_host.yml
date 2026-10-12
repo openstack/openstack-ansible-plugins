@@ -28,9 +28,6 @@
   gather_facts: false
   serial: "{{ utility_serial | default(['1', '100%']) }}"
   environment: "{{ deployment_environment_variables | default({}) }}"
-  vars:
-    utility_upper_constraints_url: "{{ requirements_git_url | default('https://releases.openstack.org/constraints/upper/' ~
-                                                                       requirements_git_install_branch | default('master')) }}"
   tags:
     - utility
   handlers:
@@ -112,6 +109,9 @@
     - name: Install openstack clients (source-based install)
       when:
         - install_method == "source"
+      vars:
+          utility_upper_constraints_url: "{{ requirements_git_url | default('https://releases.openstack.org/constraints/upper/' ~
+                                                                            requirements_git_install_branch | default('master')) }}"
       block:
         - name: Get list of repo packages
           ansible.builtin.uri:
