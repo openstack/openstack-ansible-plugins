@@ -73,7 +73,7 @@
         cloud: "{{ _service_cloud_name }}"
         state: "{{ item.state | default('present') }}"
         name: "{{ item.name }}"
-        password: "{{ item.password }}"
+        password: "{{ item.password | default(omit) }}"
         domain: "{{ item.domain | default('default') }}"
         default_project: "{{ (default_project is truthy) | ternary(default_project, omit) }}"
         endpoint_type: admin
